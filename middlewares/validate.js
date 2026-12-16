@@ -1,0 +1,19 @@
+import { Schema } from "zod/v3"
+
+export const validate=(Schema)=>(req,res,next)=>{
+const result=Schema.safeparse(req.body)
+if(!result.success){
+const formatted = result.error.format();
+    return res.status(400).json({
+      success: false,
+      message: "Validation failed",
+      errors: Object.keys(formatted).map(field => ({
+        field,
+        message: formatted[field]?._errors?.[0] || 'Invalid input'
+      }))
+    });
+  }
+
+  req.validatedData = result.data; // Optional: pass validated data forward
+  next();
+};

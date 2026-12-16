@@ -1,0 +1,36 @@
+-- show user;
+--  create table stud (
+--     student_id int,
+--     student_name varchar(6),
+--     student_class int,
+--     student_fee number(2)
+--  )
+-- select * from stud;
+
+-- alter table stud add student_age number(2);
+-- alter table stud drop column student_age;
+-- alter table stud rename column student_fee to fee;
+-- alter table stud modify student_fee number(3);
+
+-- insert into stud values(1, 'dhabaake', 4,25);
+
+-- -- grant all previlage
+
+--  create table patients (
+--     patient_id number(2),
+--     first_name varchar(20),
+--     last_name varchar(20),
+--     gender varchar(10),
+--     phone_number number(10),
+--     district varchar(15)
+--  );
+
+ 
+-- select * from patient;
+
+-- insert into patient values(001,'ahmed','ciise','male',7909090,'garoowe');
+-- insert into patient values(002,'sumaya','faarah','female',7546789,'galkacyo');
+-- insert into patient values (&patient_id,'&first_name','&last_name','&gender',&phone_number,'&district');
+
+
+-- eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjE3YWRkYzM1YzY0NDk0N2JhZmIyMGEiLCJpYXQiOjE3OTY3MTQwNTksImV4cCI6MTc5OTMwNjA1OX0._cT3OqhGWJPic9uVgyF0yIrEseJV_603azkTeuo4iQI
