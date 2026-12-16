@@ -42,6 +42,12 @@ if(process.env.NODE_ENV=="development"){
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use(logger);
 
+app.get("/", (req, res) => {
+    res.json({
+        success: true,
+        message: "Welcome to BASIC API"
+    });
+});
 
 // Routes
 app.use('/users', userRoutes);
