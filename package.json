@@ -1,4 +1,5 @@
 {
+  "$schema": "https://json.schemastore.org/package",
   "name": "node.js",
   "version": "1.0.0",
   "description": "beginner lesson",
@@ -7,7 +8,8 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "start": "nodemon routers.js"
+    "dev": "nodemon routers.js",
+    "start":"node router.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
