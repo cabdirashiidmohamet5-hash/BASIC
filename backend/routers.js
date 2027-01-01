@@ -168,10 +168,10 @@ import { fileURLToPath } from 'url';
 
 // import adminRoutes from './routes/admin.js';
 import adminRoutes from "./ROUTES/admin.js";
-import authRoutes from './routes/auth.js';
-import tasksRoute from './routes/tasks.js';
-import uploadRoutes from './routes/upload.js';
-import userRoutes from './routes/users.js';
+import authRoutes from './ROUTES/auth.js';
+import tasksRoute from './ROUTES/tasks.js';
+import uploadRoutes from './ROUTES/upload.js';
+import userRoutes from './ROUTES/users.js';
 
 import cors from 'cors';
 import dotenv from 'dotenv';
