@@ -166,7 +166,8 @@ import helmet from 'helmet';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-import adminRoutes from './routes/admin.js';
+// import adminRoutes from './routes/admin.js';
+import adminRoutes from "./ROUTES/admin.js";
 import authRoutes from './routes/auth.js';
 import tasksRoute from './routes/tasks.js';
 import uploadRoutes from './routes/upload.js';
