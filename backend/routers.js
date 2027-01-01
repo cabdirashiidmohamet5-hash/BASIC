@@ -167,7 +167,6 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 // import adminRoutes from './routes/admin.js';
-import adminRoutes from "./ROUTES/admin.js";
 import authRoutes from './ROUTES/auth.js';
 import tasksRoute from './ROUTES/tasks.js';
 import uploadRoutes from './ROUTES/upload.js';
