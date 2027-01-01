@@ -1,5 +1,9 @@
 import multer from "multer";
+import User from "../modules/schema.js";
 const storage=multer.memoryStorage();
+
+
+
 
 export const upload=multer({
     storage,

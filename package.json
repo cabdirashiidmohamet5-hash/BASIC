@@ -8,10 +8,16 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-  "dev": "nodemon routers.js",
-  "start": "node routers.js"
-},
+    "server": "nodemon backend/routers.js",
+    "start": "node backend/routers.js",
+    "client": "npm run dev --prefix frontend",
+    "dev": "concurrently \"npm run server\" \"npm run client\" ",
+    "build": "npm install && npm install --prefix frontend --production=false && npm run build --prefix frontend"
+  },
   "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-query": "^5.108.8",
+    "axios": "^1.22.0",
     "bcryptjs": "^3.0.3",
     "cloudinary": "^2.11.0",
     "cors": "^2.8.6",
@@ -24,6 +30,10 @@
     "multer": "^2.5.0",
     "swagger-jsdoc": "^6.3.0",
     "swagger-ui-express": "^5.0.1",
+    "tailwindcss": "^4.3.5",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
   }
 }

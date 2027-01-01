@@ -34,3 +34,224 @@
 
 
 -- eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjE3YWRkYzM1YzY0NDk0N2JhZmIyMGEiLCJpYXQiOjE3OTY3MTQwNTksImV4cCI6MTc5OTMwNjA1OX0._cT3OqhGWJPic9uVgyF0yIrEseJV_603azkTeuo4iQI
+
+-- CREATE TABLE departments (
+--     dept_id INT PRIMARY KEY,
+--     dept_name VARCHAR2(20)
+--     CHECK (dept_name IN ('Dental', 'Emergency', 'Laboratory'))
+-- );
+
+-- CREATE TABLE doctors (
+--     doctor_id INT PRIMARY KEY,
+--     doctor_name VARCHAR2(20) NOT NULL,
+--     department_id INT,
+--     age NUMBER(2) CHECK (age BETWEEN 30 AND 70),
+--     FOREIGN KEY (department_id) REFERENCES department(dept_id)
+-- );
+
+-- CREATE TABLE patient (
+--     patient_id INT PRIMARY KEY,
+--     patient_name VARCHAR2(20) NOT NULL,
+--     phone NUMBER(10) NOT NULL UNIQUE,
+--     email VARCHAR2(20) UNIQUE,
+--     gender VARCHAR2(10) CHECK (gender IN ('Male', 'Female'))
+-- );
+
+-- CREATE TABLE appointments (
+--     appointment_id INT PRIMARY KEY,
+--     patient_id INT,
+--     doctor_id INT,
+--     appoint_date DATE,
+--     FOREIGN KEY (patient_id) REFERENCES patient(patient_id),
+--     FOREIGN KEY (doctor_id) REFERENCES doctor(doctor_id)
+-- );
+
+
+
+-- CREATE TABLE ardayga (
+--     stud_id INT PRIMARY KEY,
+--     stud_name VARCHAR2(30) UNIQUE NOT NULL,
+--     stud_age NUMBER(2) CHECK (stud_age BETWEEN 18 AND 30),
+--     stud_email VARCHAR2(50) UNIQUE
+-- );
+
+-- CREATE TABLE macalimiinta (
+--     teacher_id INT PRIMARY KEY,
+--     teacher_name VARCHAR2(20) NOT NULL,
+--     teacher_age NUMBER(2) CHECK (teacher_age BETWEEN 20 AND 65)
+-- );
+
+-- CREATE TABLE lacagta (
+--     payment_id INT PRIMARY KEY,
+--     stud_id INT,
+--     phone VARCHAR2(15) UNIQUE,
+--     fee NUMBER(6) NOT NULL CHECK (fee > 0),
+--     CONSTRAINT fk_lacagta_ardayga
+--     FOREIGN KEY (stud_id)
+--     REFERENCES ardayga(stud_id)
+-- );
+
+-- CREATE TABLE fasalada (
+--     class_id NUMBER PRIMARY KEY,
+--     class_name VARCHAR2(50) NOT NULL,
+--     teacher_id INT,
+--     FOREIGN KEY (teacher_id)
+--     REFERENCES macalimiinta(teacher_id)
+-- );
+
+-- CREATE TABLE xiisadaha (
+--     course_id NUMBER PRIMARY KEY,
+--     course_name VARCHAR2(50) NOT NULL,
+--     teacher_id INT,
+--     FOREIGN KEY (teacher_id)
+--     REFERENCES macalimiinta(teacher_id)
+-- );
+
+
+-- -- XOG SOO GALINTA
+
+
+-- -- Ardayda --
+
+-- INSERT INTO ardayga VALUES
+-- (1, 'Abdikhaliq Hassan', 20, 'abdikhaliq@gmail.com');
+
+-- INSERT INTO ardayga VALUES
+-- (2, 'Ali Mohamed', 22, 'ali12@gmail.com');
+
+-- -- Macalimiinta --
+
+-- INSERT INTO macalimiinta VALUES
+-- (1, 'Mohamed Ali', 35);
+
+-- INSERT INTO macalimiinta VALUES
+-- (2, 'Ahmed Hassan', 40);
+
+
+-- -- Lacagta --
+
+-- INSERT INTO lacagta VALUES
+-- (1, 1, '611111111', 50);
+
+-- INSERT INTO lacagta VALUES
+-- (2, 2, '611111112', 60);
+
+
+-- -- Fasalada --
+
+-- INSERT INTO fasalada VALUES
+-- (1, 'Grade 10', 1);
+
+-- INSERT INTO fasalada VALUES
+-- (2, 'Grade 11', 2);
+
+
+-- -- Xiisadaha --
+
+-- INSERT INTO xiisadaha VALUES
+-- (1, 'Mathematics', 1);
+
+-- INSERT INTO xiisadaha VALUES
+-- (2, 'English', 2);
+
+
+-- -- WAX KA BADALIDA 
+
+-- UPDATE ardayga
+-- SET stud_age = 25
+-- WHERE stud_id = 1;
+
+-- UPDATE lacagta
+-- SET fee = 100
+-- WHERE payment_id = 1;
+
+-- UPDATE macalimiinta
+-- SET teacher_name = 'Hassan Omar'
+-- WHERE teacher_id = 1;
+
+-- UPDATE fasalada
+-- SET class_name = 'Grade 12'
+-- WHERE class_id = 1;
+
+-- UPDATE xiisadaha
+-- SET course_name = 'Computer Science'
+-- WHERE course_id = 1;
+
+-- -- DELETE GARAYNTA 
+
+-- DELETE FROM lacagta
+-- WHERE payment_id = 2;
+
+-- DELETE FROM xiisadaha
+-- WHERE course_id = 2;
+
+-- DELETE FROM fasalada
+-- WHERE class_id = 2;
+
+-- DELETE FROM ardayga
+-- WHERE stud_id = 2;
+
+-- DELETE FROM macalimiinta
+-- WHERE teacher_id = 2;
+
+
+
+-- SELECT * FROM ardayga;
+
+-- SELECT * FROM lacagta;
+
+-- SELECT * FROM macalimiinta;
+
+-- SELECT * FROM fasalada;
+
+-- SELECT * FROM xiisadaha;
+
+
+
+BEGIN
+    FOR t IN (SELECT table_name FROM user_tables)
+    LOOP
+        EXECUTE IMMEDIATE
+        'DROP TABLE "' || t.table_name || '" CASCADE CONSTRAINTS PURGE';
+    END LOOP;
+END;
+/
+
+-- SELECT table_name FROM user_tables;
+
+
+
+
+-- 2. ALTER TABLE
+
+-- Ku dar column cusub
+-- ALTER TABLE ardayga
+-- ADD stud_gender VARCHAR2(10);
+
+-- ALTER TABLE macalimiinta
+-- ADD teacher_email VARCHAR2(50);
+
+-- Wax ka beddel datatype
+-- ALTER TABLE ardayga
+-- MODIFY stud_name VARCHAR2(50);
+
+-- ALTER TABLE lacagta
+-- MODIFY fee NUMBER(8,2);
+
+-- Ku dar constraint
+-- ALTER TABLE ardayga
+-- ADD CONSTRAINT chk_stud_name
+-- CHECK (LENGTH(stud_name) >= 3);
+
+-- Magaca column beddel
+-- ALTER TABLE fasalada
+-- RENAME COLUMN class_name TO grade_name;
+
+-- Ka saar column
+-- ALTER TABLE macalimiinta
+-- DROP COLUMN teacher_email;
+
+-- alter table ardayga drop column STUD_GENDER;
+
+
+-- DELETE FROM fee;

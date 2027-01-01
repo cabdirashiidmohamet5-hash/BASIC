@@ -9,8 +9,14 @@ router.post('/register',register)
 router.post('/login',logIn)
 
 //protected Routes
-router.get('/profile',protect,(req,res)=>{
+ 
+
+router.get('/profile',protect,async(req,res)=>{
     console.log("req.user",req.user)
-    res.json("protected Routes.")
-})
+    await new Promise(resolve => 
+        setTimeout(resolve,5000))
+        res.json("protected Routes.")
+    })
+    
+
 export default router;

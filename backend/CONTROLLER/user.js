@@ -32,7 +32,7 @@ export const createUser = async (req, res) => {
 export const userUpdate = async (req, res) => {
   const { id } = req.params;
   try {
-    const UpdateUser = await new User.findByIdAndUpdate(id, req.body, {
+    const UpdateUser = await  User.findByIdAndUpdate(id, req.body, {
       new: true,
     });
     if (!UpdateUser) return res.status(404).send("user not found");

@@ -27,7 +27,7 @@ const router = express.Router();
  */
 
 
-router.get('/', protect, getMyTask);
+router.get('/',protect, getMyTask);
 
 /**
  * @swagger
